@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pluto · Wireless link monitor</title>
+  <link rel="stylesheet" href="/monitor.css">
+  <script defer src="/monitor.js"></script>
+</head>
+<body>
+  <header><h1>Pluto wireless link monitor</h1><span id="status">Connecting</span></header>
+  <main>
+    <div class="toolbar">
+      <label>Session <select id="session"><option value="">Latest run</option></select></label>
+      <label>Direction <select id="direction"><option value="">Both directions</option><option value="s2">S2 → S8</option><option value="s8">S8 → S2</option></select></label>
+    </div>
+
+    <div class="scopes">
+      <fieldset class="tx"><legend>TX training waveform</legend>
+        <figure><figcaption>In-phase (I) <span>DAC codes</span></figcaption><div id="tx_i" class="plot"></div></figure>
+        <figure><figcaption>Quadrature (Q) <span>DAC codes</span></figcaption><div id="tx_q" class="plot"></div></figure>
+        <p class="axis">Training sample index</p>
+      </fieldset>
+      <fieldset class="rx"><legend>RX training waveform</legend>
+        <figure><figcaption>In-phase (I) <span>ADC codes, centered</span></figcaption><div id="rx_i" class="plot"></div></figure>
+        <figure><figcaption>Quadrature (Q) <span>ADC codes, centered</span></figcaption><div id="rx_q" class="plot"></div></figure>
+        <p class="axis">Training sample index</p>
+      </fieldset>
+      <fieldset><legend>Receiver measurements</legend>
+        <figure><figcaption>RX envelope <span>dBFS vs. capture time (ms)</span></figcaption><div id="envelope" class="plot"></div></figure>
+        <figure><figcaption>Channel response <span>dB relative to strongest tone</span></figcaption><div id="channel" class="plot"></div></figure>
+        <p class="axis">OFDM subcarrier index · DC omitted</p>
+      </fieldset>
+    </div>
+
+    <div class="instruments">
+      <fieldset><legend>UDP goodput</legend>
+        <div class="key"><span>kbit/s</span><span><i class="black"></i>S2 → S8</span><span><i class="blue"></i>S8 → S2</span></div>
+        <div id="history" class="plot"></div><p class="axis">Burst number · elapsed time includes radio control</p>
+      </fieldset>
+      <fieldset><legend>Selected burst</legend>
+        <p id="burst" class="identifier">Awaiting results</p>
+        <dl><dt>Verified payloads</dt><dd id="delivered">—</dd><dt>UDP goodput (kbit/s)</dt><dd id="good">—</dd><dt>Training Es/N₀ estimate (dB)</dt><dd id="snr">—</dd><dt>Carrier offset (kHz)</dt><dd id="cfo">—</dd></dl>
+      </fieldset>
+      <fieldset><legend>Radio configuration and last reported state</legend>
+        <dl><dt>Carrier</dt><dd>2.450 GHz</dd><dt>Sample rate</dt><dd>5 MS/s</dd><dt>TX gain setting</dt><dd id="gain">—</dd></dl>
+        <div class="board"><b>Pluto S2</b><code>192.168.2.2</code><span id="s2">Awaiting board check</span></div>
+        <div class="board"><b>Pluto S8</b><code>192.168.8.8</code><span id="s8">Awaiting board check</span></div>
+      </fieldset>
+    </div>
+
+    <fieldset class="record"><legend>Burst log</legend>
+      <div class="logbar"><span id="detail">Awaiting burst results.</span><button id="follow">Following latest</button></div>
+      <div class="scroll"><table><thead><tr><th>Burst</th><th>Direction</th><th>Spacing</th><th>Verified</th><th>Duplicates</th><th>Goodput</th><th>TX encode</th><th>RX process</th></tr></thead><tbody id="log"></tbody></table></div>
+    </fieldset>
+  </main>
+  <footer><span>Pluto modem</span><span id="phase" role="status">Connecting</span></footer>
+</body>
+</html>

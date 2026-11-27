@@ -1,0 +1,72 @@
+:root {
+  font: 13px "Segoe UI", Tahoma, sans-serif;
+  color: #202125;
+  background: #f0f0f0;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, .toolbar, .logbar, .key, footer, .board { display: flex; align-items: center; gap: 10px; }
+header { justify-content: space-between; color: white; background: #71082e; padding: 6px 13px; }
+h1 { font-size: 15px; font-weight: 600; margin: 0; }
+#status { font-size: 12px; }
+#status[data-mode="error"] { color: #ffdb99; }
+main { margin: 0 auto; padding: 0 10px 7px; }
+.toolbar { flex-wrap: wrap; padding: 8px 0 5px; }
+button, select { font: inherit; color: inherit; padding: 2px 8px; min-height: 25px; border: 1px solid #999; border-radius: 2px; }
+button { background: linear-gradient(#fff,#e6e6e6); cursor: pointer; }
+button:hover:enabled { border-color: #446e9e; background: #e5effa; }
+button:disabled { color: #6a6a6a; cursor: default; }
+select { background: #fff; margin-left: 3px; max-width: 100%; }
+.scopes, .instruments { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 3px 0 6px; }
+fieldset { border: 1px solid #b8b8b8; margin: 0; padding: 5px 8px 7px; min-width: 0; }
+legend { font-weight: 600; padding: 0 4px; }
+figure { background: white; margin: 0; padding: 3px 4px 0; }
+figure + figure { margin-top: 4px; }
+figcaption, .key { font-size: 12px; }
+figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; font-weight: 600; }
+figcaption span, .key, .axis, footer, .board span { font-size: 11px; font-weight: 400; color: #404248; }
+.plot { height: clamp(92px,13vh,150px); background: white; }
+.plot svg { width: 100%; height: 100%; display:block; }
+.plot text { fill: #3a3c3f; font: 10px Consolas, monospace; }
+.empty { display:grid; place-items:center; height:100%; color:#575757; font-size:12px; }
+.axis { text-align: center; margin: 4px 0 0; }
+.key { padding: 2px 5px; background: white; }
+.key span:first-child { margin-right:auto; }
+.key i { display: inline-block; width: 15px; margin: 0 4px 3px 0; border-top: 2px solid; }
+.black { color:#252525; } .blue { color:#1449cc; }
+.identifier { margin: 2px 0 4px; font-weight: 600; color:#29394d; }
+dl { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+dt, dd { padding: 3px 2px; margin: 0; border-bottom: 1px solid #dadada; }
+dd { text-align:right; font-family: Consolas,monospace; }
+.board { gap:6px; flex-wrap:wrap; margin-top:5px; font-size:12px; }
+.board span { margin-left:auto; }
+code { font-size:11px; }
+.logbar { justify-content:space-between; font-size:12px; margin-bottom:5px; }
+#follow { flex-shrink:0; }
+.scroll { overflow:auto; max-height:193px; border:1px solid #b8b8b8; background:white; }
+table { width:100%; border-collapse:separate; border-spacing:0; white-space:nowrap; font:12px Consolas,monospace; }
+th,td { text-align:right; padding:3px 8px; border-right:1px solid #dedede; border-bottom:1px solid #dedede; }
+th { background:#eaeaea; position:sticky; top:0; font:600 12px "Segoe UI",sans-serif; }
+th:nth-child(-n+2),td:nth-child(-n+2) { text-align:left; }
+tbody tr { cursor:pointer; }
+tbody tr:hover { background:#f0f6ff; }
+tbody tr.selected { background:#d5e6fa; }
+.warn { color:#9a2709; font-weight:bold; }
+footer { padding:4px 10px; border-top:1px solid #b8b8b8; }
+footer span + span { border-left:1px solid #bbb; padding-left:10px; }
+:focus-visible { outline:2px solid #1449cc; outline-offset:-2px; }
+@media (max-width:900px) {
+  .scopes, .instruments { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .scopes fieldset:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  .scopes fieldset:last-child figure { margin:0; }
+  .scopes fieldset:last-child .axis { grid-column:2; }
+  .instruments fieldset:first-child { grid-column:1/-1; }
+}
+@media (max-width:560px) {
+  .scopes,.instruments,.scopes fieldset:last-child { display:block; }
+  fieldset { margin-bottom:5px; }
+  .scopes fieldset:last-child figure + figure { margin-top:4px; }
+  .logbar { align-items:flex-start; }
+  header { gap:5px; }
+}
